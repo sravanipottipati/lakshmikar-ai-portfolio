@@ -78,7 +78,6 @@ export default function Home() {
               >
                 Download CV ↓
               </a>
-              <a href="mailto:lakshmikarpolamreddy@gmail.com">Get in touch ↗</a>
             </div>
           </div>
 
@@ -128,6 +127,15 @@ export default function Home() {
           <a href="mailto:lakshmikarpolamreddy@gmail.com" className="email">
             lakshmikarpolamreddy@gmail.com
           </a>
+
+          <div className="buttons">
+            <a
+              href="/documents/Lakshmikar_Polamreddy_CV.pdf"
+              download="Lakshmikar_Polamreddy_CV.pdf"
+            >
+              Download CV ↓
+            </a>
+          </div>
 
           <div className="profiles">
             <a

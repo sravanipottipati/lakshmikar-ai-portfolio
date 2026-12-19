@@ -147,6 +147,8 @@ button:focus-visible {
 .contact { background: linear-gradient(115deg, #052c36, #0a5364 70%, #0d7385); color: #fff; text-align: center; }
 .contact p { margin: 12px 0 18px; font-size: 17px; color: #c9e3e8; }
 .email { font-size: clamp(18px, 2.4vw, 26px); font-weight: 500; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+.contact .buttons { justify-content: center; margin-top: 24px; }
+.contact .buttons a:hover { text-decoration: none; }
 .profiles { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 28px; margin-top: 22px; font-weight: 500; }
 footer { padding: 24px 18px; background: #052c36; color: #b5d2d8; font-size: 14px; text-align: center; }
 
