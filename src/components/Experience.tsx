@@ -2,8 +2,11 @@ import Image from "next/image";
 const companyLogos: Record<string, string> = {
   "Quantegy Analytics Inc.": "/logos/quantegy.png",
   "Modali Consulting": "/logos/modali.png",
+  "Cyient Ltd.": "/logos/cyient-logo.png",
   "Tech Mahindra": "/logos/tech-mahindra.png",
+  "Infotech Enterprises IT Services Pvt Ltd": "/logos/infotech-logo.png",
   "Yeshiva University": "/logos/yeshiva-university.jpg",
+  "Sri Venkateswara University": "/logos/sv-university-emblem.png",
 };
 
 const roles = [
@@ -125,185 +128,105 @@ const education = [
   },
 ];
 
+type EntryProps = {
+  title: string;
+  organization: string;
+  period: string;
+  location?: string;
+  details?: string[];
+};
+
+function Entry({ title, organization, period, location, details }: EntryProps) {
+  const logo = companyLogos[organization];
+
+  return (
+    <article className="entry">
+      <div className="logo">
+        <Image
+          src={logo}
+          alt={`${organization} logo`}
+          width={144}
+          height={144}
+          className={logo.includes("sv-university") ? "logo-trim" : undefined}
+        />
+      </div>
+
+      <div>
+        <div className="entry-head">
+          <h4>{title}</h4>
+          <p className="date">{period}</p>
+        </div>
+
+        <p className="org">
+          {organization}
+          {location && <span> · {location}</span>}
+        </p>
+
+        {details && (
+          <ul>
+            {details.map((detail) => (
+              <li key={detail}>{detail}</li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </article>
+  );
+}
+
 export default function Experience() {
   return (
-    <section
-      id="experience"
-      className="border-t border-white/[0.08] bg-[#0a101b]"
-    >
-      <div className="mx-auto max-w-7xl px-6 py-8 sm:py-12 lg:px-12">
-
-        <h2 className="text-[26px] font-semibold tracking-tight text-white sm:text-[36px]">
-          Experience &amp; Education
-        </h2>
-
+    <section id="experience" className="section tinted">
+      <div className="wrap">
+        <h2>Experience &amp; Education</h2>
 
         {roles.map((group) => (
-          <div key={group.type} className="mt-10">
-            <h3 className="mb-5 text-[22px] font-semibold tracking-tight text-white">
-              {group.type}
-            </h3>
-            <div className={`grid gap-5 ${
-                group.type === "Industry Experience"
-                  ? "md:grid-cols-2 xl:grid-cols-6"
-                  : "lg:grid-cols-2"
-              }`}>
+          <div key={group.type} className="group-block">
+            <h3>{group.type}</h3>
+            <div className="card">
               {group.items.map((item) => (
-                <article
+                <Entry
                   key={`${item.role}-${item.organization}`}
-                  className={`rounded-2xl border border-white/10 bg-gradient-to-br from-[#121d2d] to-[#0c1420] shadow-[0_12px_35px_rgba(0,0,0,0.12)] transition-all duration-300 hover:-translate-y-1 hover:border-cyan-300/25 hover:shadow-[0_18px_45px_rgba(0,0,0,0.22)] ${
-                    group.type === "Industry Experience" &&
-                    group.items.indexOf(item) < 2
-                      ? "p-4 sm:p-5"
-                      : "p-5 sm:p-6"
-                  } ${
-                    group.type === "Industry Experience"
-                      ? group.items.indexOf(item) < 2
-                        ? "xl:col-span-3"
-                        : "xl:col-span-2"
-                      : ""
-                  }`}
-                >
-                  <p className="text-xs font-semibold uppercase tracking-wider text-cyan-300">
-                    {item.period}
-                  </p>
-                  <h4 className="mt-3 text-lg font-semibold text-white">
-                    {item.role}
-                  </h4>
-                  <div className="mt-3 flex items-center gap-3">
-                    <div
-                      aria-hidden="true"
-                      className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-white/[0.08] p-1 text-lg font-bold text-cyan-300"
-                    >
-                      {companyLogos[item.organization] ? (
-                         <Image
-                           src={companyLogos[item.organization]}
-                           alt={`${item.organization} logo`}
-                           width={44}
-                           height={44}
-                           className="h-full w-full object-contain"
-                         />
-                       ) : (
-                         item.organization === "Infotech Enterprises IT Services Pvt Ltd"
-                           ? "IE"
-                           : item.organization.charAt(0)
-                       )}
-                    </div>
-                    <div className="min-w-0">
-                      <p className="text-sm font-semibold text-slate-200">
-                        {item.organization}
-                      </p>
-                      <p className="mt-1 text-sm text-slate-500">
-                        {item.location}
-                      </p>
-                    </div>
-                  </div>
-                  <ul className={
-                      group.type === "Industry Experience" &&
-                      group.items.indexOf(item) < 2
-                        ? "mt-4 space-y-2"
-                        : "mt-5 space-y-3"
-                    }>
-                    {item.details.map((detail) => (
-                      <li
-                        key={detail}
-                        className={`flex gap-3 text-sm text-slate-400 ${
-                          group.type === "Industry Experience" &&
-                          group.items.indexOf(item) < 2
-                            ? "leading-6"
-                            : "leading-7"
-                        }`}
-                      >
-                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-400" />
-                        <span>{detail}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </article>
+                  title={item.role}
+                  organization={item.organization}
+                  period={item.period}
+                  location={item.location}
+                  details={item.details}
+                />
               ))}
             </div>
           </div>
         ))}
 
-        <div className="mt-14 grid gap-10 lg:grid-cols-2">
+        <div className="group-block">
+          <h3>Education</h3>
+          <div className="card">
+            {education.map((item) => (
+              <Entry
+                key={item.degree}
+                title={item.degree}
+                organization={item.institution}
+                period={item.period}
+              />
+            ))}
+          </div>
+        </div>
+
+        <div className="group-block two-col">
           <div>
-            <h3 className="text-[22px] font-semibold tracking-tight text-white">Education</h3>
-            <div className="mt-5 space-y-3">
-              {education.map((item) => (
-                <article
-                  key={item.degree}
-                  className="rounded-xl border border-white/15 bg-[#141e2d] p-5 transition-colors hover:border-cyan-400/30"
-                >
-                  <div className="flex items-start gap-4">
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-white/[0.06]">
-                      {item.institution === "Yeshiva University" ? (
-                        <Image
-                          src="/logos/yeshiva-university.jpg"
-                          alt="Yeshiva University logo"
-                          width={48}
-                          height={48}
-                          className="h-full w-full object-contain"
-                        />
-                      ) : (
-                        <Image
-                          src="/logos/sv-university-emblem.png"
-                          alt="Sri Venkateswara University logo"
-                          width={48}
-                          height={48}
-                          className="h-full w-full object-contain"
-                        />
-                      )}
-                    </div>
-                    <div className="min-w-0">
-                      <h4 className="text-base font-semibold text-white">
-                        {item.degree}
-                      </h4>
-                      <p className="mt-2 text-sm font-medium text-slate-300">
-                        {item.institution}
-                      </p>
-                      <p className="mt-2 text-sm text-slate-400">
-                        {item.period}
-                      </p>
-                    </div>
-                  </div>
-                </article>
-              ))}
-            </div>
+            <h3>Certifications &amp; Recognition</h3>
+            <p>AWS Certified Cloud Practitioner</p>
+            <p>
+              Advanced Certificate Programme in Data Science — IIIT Bangalore
+            </p>
           </div>
 
-          <div className="space-y-6">
-            <div>
-              <h3 className="text-[22px] font-semibold tracking-tight text-white">
-                Certifications & Recognition
-              </h3>
-              <div className="mt-5 space-y-3">
-                {[
-                  "AWS Certified Cloud Practitioner",
-                  "Advanced Certificate Programme in Data Science — IIIT Bangalore",
-                ].map((item) => (
-                  <div
-                    key={item}
-                    className="rounded-xl border border-white/15 bg-[#141e2d] p-5 transition-colors hover:border-cyan-400/30"
-                  >
-                    <p className="text-base font-medium leading-7 text-slate-100">
-                      {item}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div>
-              <h3 className="text-[22px] font-semibold tracking-tight text-white">
-                Academic Service
-              </h3>
-              <div className="mt-5 rounded-xl border border-white/10 bg-white/[0.02] p-5">
-                <p className="text-sm leading-7 text-slate-300">
-                  Peer reviewer for NeurIPS, ICLR, BMVC, IEEE Healthcom,
-                  ICASSP, and Knowledge-Based Systems.
-                </p>
-              </div>
-            </div>
+          <div>
+            <h3>Academic Service</h3>
+            <p>
+              Peer reviewer for NeurIPS, ICLR, BMVC, IEEE Healthcom, ICASSP,
+              and Knowledge-Based Systems.
+            </p>
           </div>
         </div>
       </div>

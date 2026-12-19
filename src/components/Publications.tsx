@@ -126,114 +126,53 @@ export default function Publications() {
   );
 
   return (
-    <section
-      id="publications"
-      className="relative overflow-hidden border-t border-white/10 bg-[#080b12]"
-    >
-      <div className="mx-auto max-w-7xl px-6 py-8 sm:py-12 lg:px-12">
+    <section id="publications" className="section tinted">
+      <div className="wrap">
+        <h2>Research &amp; Publications</h2>
 
-        <h2 className="text-[26px] font-semibold tracking-tight text-white sm:text-[36px]">
-          Research & Publications
-        </h2>
-
-        <p className="mt-4 max-w-2xl text-base leading-7 text-slate-400">
-          Research in computer vision, multimodal learning,
-          generative AI, and medical image analysis.
+        <p className="intro">
+          Research in computer vision, multimodal learning, generative AI, and
+          medical image analysis.
         </p>
 
-        {/* Published papers */}
-        <div className="mt-8">
-          <div className="flex items-center justify-between gap-4">
-            <h3 className="text-2xl font-semibold text-white">
-              Published Papers
-            </h3>
-            <span className="text-sm text-slate-400">
-              {published.length} papers
-            </span>
-          </div>
-
-          <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-6">
-            {published.map((paper, index) => (
-              <article
-                key={paper.title}
-                className={`group flex h-full flex-col rounded-2xl border border-white/10 bg-gradient-to-br from-[#151f31] to-[#0d1420] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-cyan-300/35 ${index < 4 ? "xl:col-span-3" : "xl:col-span-2"}`}
-              >
-                <span className="text-xs font-semibold tracking-widest text-cyan-300/65">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-
-                {paper.image ? (
-                  <div className={`mt-3 flex items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-slate-50 p-2 ${
-                    "h-[220px]"
-                  }`}>
-                    <button
-                      type="button"
-                      onClick={() => openPreview(paper.image!, paper.title)}
-                      aria-label={`Enlarge research figure for ${paper.title}`}
-                      className="group/image relative h-full w-full cursor-zoom-in focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400"
-                    >
-                      <Image
-                        src={paper.image}
-                        alt={`Research figure for ${paper.title}`}
-                        width={900}
-                        height={600}
-                        className="h-full w-full object-contain"
-                      />
-                      <span className="absolute bottom-2 right-2 rounded-full bg-slate-900/85 p-2 text-white opacity-0 transition-opacity group-hover/image:opacity-100 group-focus-visible/image:opacity-100">
-                        <svg
-                          aria-hidden="true"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="2"
-                          className="h-4 w-4"
-                        >
-                          <circle cx="10.5" cy="10.5" r="6.5" />
-                          <path d="M16 16l5 5M10.5 7v7M7 10.5h7" />
-                        </svg>
-                      </span>
-                    </button>
-                  </div>
-                ) : (
-                  <div className="mt-3 flex h-32 items-center justify-center rounded-xl border border-white/10 bg-white/[0.03]">
-                    <span className="text-xs text-slate-500">
-                      Research figure coming soon
-                    </span>
-                  </div>
-                )}
-
-                <div className="mt-4 flex flex-wrap gap-2">
-                  <span className="rounded-full border border-cyan-400/20 bg-cyan-400/10 px-3 py-1 text-xs font-semibold text-cyan-300">
-                    {paper.venue}
-                  </span>
-
-                </div>
-
-                <h4 className="mt-4 text-base font-semibold leading-snug text-white transition-colors group-hover:text-cyan-100">
-                  {paper.title}
-                </h4>
-
-                <p className="mt-3 text-sm text-slate-400">
-                  {paper.category}
-                </p>
-
-                <div className="mt-auto pt-5">
-                  {paper.link && (
-                    <a
-                      href={paper.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center rounded-full border border-cyan-400/20 bg-cyan-400/5 px-4 py-2 text-sm font-semibold text-cyan-300 transition hover:border-cyan-400/50 hover:bg-cyan-400/10"
-                    >
-                      View Paper ↗
-                    </a>
-                  )}
-                </div>
-              </article>
-            ))}
-          </div>
+        <div className="papers-head">
+          <h3>Published Papers</h3>
+          <span>{published.length} papers</span>
         </div>
 
+        <div className="papers">
+          {published.map((paper) => (
+            <article key={paper.title} className="paper card lift">
+              {paper.image && (
+                <button
+                  type="button"
+                  onClick={() => openPreview(paper.image!, paper.title)}
+                  aria-label={`Enlarge research figure for ${paper.title}`}
+                  className="figure"
+                >
+                  <Image
+                    src={paper.image}
+                    alt={`Research figure for ${paper.title}`}
+                    width={1200}
+                    height={900}
+                    sizes="(max-width: 860px) 100vw, 600px"
+                  />
+                </button>
+              )}
+
+              <div className="paper-text">
+                <p className="venue">{paper.venue}</p>
+                <h4>{paper.title}</h4>
+                <p className="topic">{paper.category}</p>
+                {paper.link && (
+                  <a href={paper.link} target="_blank" rel="noopener noreferrer">
+                    View Paper ↗
+                  </a>
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
       </div>
 
       {preview && (
@@ -249,7 +188,7 @@ export default function Publications() {
             role="dialog"
             aria-modal="true"
             aria-label={`Research figure: ${preview.title}`}
-            className="flex max-h-[92vh] w-full max-w-6xl flex-col rounded-2xl border border-white/20 bg-[#101827] p-4 shadow-2xl sm:p-6"
+            className="flex max-h-[92vh] w-full max-w-6xl flex-col rounded-2xl border border-white/20 bg-[#042730] p-4 shadow-2xl sm:p-6"
           >
             <div className="mb-4 flex items-start justify-between gap-4">
               <h3 className="max-w-4xl text-sm font-semibold leading-relaxed text-white sm:text-base">
