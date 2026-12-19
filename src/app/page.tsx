@@ -69,6 +69,9 @@ export default function Home() {
               Advancing medical image intelligence through computer vision,
               multimodal learning, and generative AI.
             </p>
+            <p className="open-to">
+              Open to research collaborations and professional opportunities.
+            </p>
 
             <div className="buttons">
               <a href="#publications">Explore Research ↗</a>
