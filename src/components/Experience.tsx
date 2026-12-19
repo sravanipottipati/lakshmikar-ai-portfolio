@@ -114,7 +114,7 @@ const education = [
   {
     degree: "Ph.D. in Mathematics with AI Specialization",
     institution: "Yeshiva University",
-    period: "Jan 2024 – Present · Expected Dec 2026",
+    period: "Dec 2026",
   },
   {
     degree: "MS in Artificial Intelligence",
