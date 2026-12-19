@@ -15,7 +15,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 90px;
+  scroll-padding-top: 80px;
 }
 
 body {
@@ -46,8 +46,10 @@ button:focus-visible {
 
 /* Premium portfolio design refinements */
 
-html {
-  scroll-padding-top: 112px;
+@media (min-width: 768px) {
+  html {
+    scroll-padding-top: 90px;
+  }
 }
 
 body {

@@ -1,10 +1,8 @@
 import Image from "next/image";
 const companyLogos: Record<string, string> = {
-  "Quantegy Analytics Inc.": "/logos/quantegy.svg",
+  "Quantegy Analytics Inc.": "/logos/quantegy.png",
   "Modali Consulting": "/logos/modali.png",
-  "Cyient Ltd.": "/logos/cyient.svg",
   "Tech Mahindra": "/logos/tech-mahindra.png",
-  "Infotech Enterprises IT Services Pvt Ltd": "/logos/infotech.svg",
   "Yeshiva University": "/logos/yeshiva-university.jpg",
 };
 
@@ -111,7 +109,7 @@ const roles = [
 
 const education = [
   {
-    degree: "PhD in Mathematics and Computer Science",
+    degree: "Ph.D. in Mathematics with AI Specialization",
     institution: "Yeshiva University",
     period: "Jan 2024 – Present · Expected Dec 2026",
   },
@@ -131,19 +129,14 @@ export default function Experience() {
   return (
     <section
       id="experience"
-      className="border-t border-white/[0.08] bg-[#0a101b] px-6 py-12 sm:py-20 lg:px-12"
+      className="border-t border-white/[0.08] bg-[#0a101b]"
     >
-      <div className="mx-auto max-w-7xl">
-        <p className="text-sm font-semibold uppercase tracking-[0.2em] text-cyan-400">
-          Career & Academic Journey
-        </p>
-        <h2 className="mt-4 text-[26px] font-semibold tracking-tight text-white sm:text-[36px]">
-          Experience that connects research and practice
+      <div className="mx-auto max-w-7xl px-6 py-8 sm:py-12 lg:px-12">
+
+        <h2 className="text-[26px] font-semibold tracking-tight text-white sm:text-[36px]">
+          Experience &amp; Education
         </h2>
-        <p className="mt-4 max-w-2xl leading-7 text-slate-400">
-          Industry delivery, academic research, and teaching across AI,
-          medical imaging, data analytics, and engineering.
-        </p>
+
 
         {roles.map((group) => (
           <div key={group.type} className="mt-10">
@@ -191,7 +184,9 @@ export default function Experience() {
                            className="h-full w-full object-contain"
                          />
                        ) : (
-                         item.organization.charAt(0)
+                         item.organization === "Infotech Enterprises IT Services Pvt Ltd"
+                           ? "IE"
+                           : item.organization.charAt(0)
                        )}
                     </div>
                     <div className="min-w-0">

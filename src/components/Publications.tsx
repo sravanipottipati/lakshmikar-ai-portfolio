@@ -43,15 +43,17 @@ const publications: Publication[] = [
     code: "https://github.com/LakshmikarPolamreddy/MedNet-U2-ViT",
     image: "/research/mednet-architecture.png",
     venue: "IEEE Healthcom 2026",
+    link: "https://arxiv.org/abs/2611.01605",
     category: "Diffusion Models",
-    status: "Accepted",
+    status: "Published",
   },
   {
     title: "WD-Mamba: A W-Mamba Diffusion Model for Enhancing Image Synthesis",
     image: "/research/wd-mamba-iconip-2026.jpeg",
     venue: "ICONIP 2026",
+    link: "https://arxiv.org/abs/2612.03254",
     category: "Generative AI",
-    status: "Accepted",
+    status: "Published",
   },
   {
     title: "Leapfrog Latent Consistency Model (LLCM) for Medical Images Generation",
@@ -123,21 +125,14 @@ export default function Publications() {
     (paper) => paper.status === "Published"
   );
 
-  const accepted = publications.filter(
-    (paper) => paper.status === "Accepted"
-  );
-
   return (
     <section
       id="publications"
-      className="relative overflow-hidden border-t border-white/10 bg-[#080b12] px-6 py-12 sm:py-24 lg:px-12"
+      className="relative overflow-hidden border-t border-white/10 bg-[#080b12]"
     >
-      <div className="mx-auto max-w-7xl">
-        <p className="text-sm font-semibold uppercase tracking-widest text-cyan-400">
-          Research Contributions
-        </p>
+      <div className="mx-auto max-w-7xl px-6 py-8 sm:py-12 lg:px-12">
 
-        <h2 className="mt-4 text-[26px] font-semibold text-white sm:text-[36px]">
+        <h2 className="text-[26px] font-semibold tracking-tight text-white sm:text-[36px]">
           Research & Publications
         </h2>
 
@@ -147,7 +142,7 @@ export default function Publications() {
         </p>
 
         {/* Published papers */}
-        <div className="mt-14">
+        <div className="mt-8">
           <div className="flex items-center justify-between gap-4">
             <h3 className="text-2xl font-semibold text-white">
               Published Papers
@@ -161,7 +156,7 @@ export default function Publications() {
             {published.map((paper, index) => (
               <article
                 key={paper.title}
-                className={`group flex h-full flex-col rounded-2xl border border-white/10 bg-gradient-to-br from-[#151f31] to-[#0d1420] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-cyan-300/35 ${index < 2 ? "xl:col-span-3" : "xl:col-span-2"}`}
+                className={`group flex h-full flex-col rounded-2xl border border-white/10 bg-gradient-to-br from-[#151f31] to-[#0d1420] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-cyan-300/35 ${index < 4 ? "xl:col-span-3" : "xl:col-span-2"}`}
               >
                 <span className="text-xs font-semibold tracking-widest text-cyan-300/65">
                   {String(index + 1).padStart(2, "0")}
@@ -211,9 +206,7 @@ export default function Publications() {
                   <span className="rounded-full border border-cyan-400/20 bg-cyan-400/10 px-3 py-1 text-xs font-semibold text-cyan-300">
                     {paper.venue}
                   </span>
-                  <span className="rounded-full border border-white/10 px-3 py-1 text-xs text-slate-300">
-                    Published
-                  </span>
+
                 </div>
 
                 <h4 className="mt-4 text-base font-semibold leading-snug text-white transition-colors group-hover:text-cyan-100">
@@ -240,63 +233,6 @@ export default function Publications() {
             ))}
           </div>
         </div>
-
-        {/* Accepted papers */}
-        <div className="mt-16">
-          <div className="flex items-center justify-between gap-4">
-            <h3 className="text-2xl font-semibold text-white">
-              Accepted Papers
-            </h3>
-            <span className="text-sm text-slate-400">
-              {accepted.length} papers
-            </span>
-          </div>
-
-          <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2">
-            {accepted.map((paper) => (
-              <article
-                key={paper.title}
-                className="group flex flex-col rounded-2xl border border-white/10 bg-gradient-to-br from-[#151f31] to-[#0d1420] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-cyan-300/35"
-              >
-                {paper.image ? (
-                  <div className="flex h-36 items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-slate-50 p-2">
-                    <Image
-                      src={paper.image}
-                      alt={`Research figure for ${paper.title}`}
-                      width={600}
-                      height={400}
-                      className="h-full w-full object-contain"
-                    />
-                  </div>
-                ) : (
-                  <div className="flex h-36 items-center justify-center rounded-xl border border-white/10 bg-white/[0.03]">
-                    <span className="text-xs text-slate-500">
-                      Research figure coming soon
-                    </span>
-                  </div>
-                )}
-
-                <div className="mt-4 flex flex-wrap gap-2">
-                  <span className="rounded-full border border-cyan-400/20 bg-cyan-400/10 px-3 py-1 text-xs font-semibold text-cyan-300">
-                    {paper.venue}
-                  </span>
-                  <span className="rounded-full border border-white/10 px-3 py-1 text-xs text-slate-300">
-                    Accepted
-                  </span>
-                </div>
-
-                <h4 className="mt-4 text-lg font-semibold leading-snug text-white">
-                  {paper.title}
-                </h4>
-
-                <p className="mt-3 text-sm text-slate-400">
-                  {paper.category}
-                </p>
-              </article>
-            ))}
-          </div>
-        </div>
-
 
       </div>
 
