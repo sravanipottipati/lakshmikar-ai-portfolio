@@ -169,6 +169,8 @@ footer { padding: 24px 18px; background: #052c36; color: #b5d2d8; font-size: 14p
   .hero .wrap { display: block; min-height: 0; padding-block: 40px 0; }
   .hero-text { width: auto; }
   .hero h1 { font-size: clamp(34px, 10vw, 46px); }
+  .buttons { gap: 8px; }
+  .buttons a { padding-inline: 14px; font-size: 14px; }
   .tagline { width: auto; font-size: 17px; }
   .portrait { position: relative; right: auto; width: calc(100% + 36px); max-width: none; height: 430px; margin: 20px -18px 0; object-position: 50% 25%; mask-image: linear-gradient(transparent, #000 24%); }
   .entry { grid-template-columns: 56px minmax(0, 1fr); gap: 14px; padding-block: 24px; }

@@ -74,7 +74,7 @@ export default function Home() {
             </p>
 
             <div className="buttons">
-              <a href="#publications">Explore Research ↗</a>
+              <a href="#publications">Explore My Research ↗</a>
               <a
                 href="/documents/Lakshmikar_Polamreddy_CV.pdf"
                 download="Lakshmikar_Polamreddy_CV.pdf"
